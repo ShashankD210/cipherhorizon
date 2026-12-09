@@ -31,8 +31,9 @@ jobs:
           tag="${GITHUB_REF_NAME}"
           version="${tag#v}"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          # 0.x is the initial-development series and anything with a suffix (-rc.1) is a pre-release.
-          if [[ "$version" == 0.* || "$version" == *-* ]]; then pre=true; else pre=false; fi
+          # Only a version with a suffix (-rc.1) is a pre-release. 0.x releases are ordinary releases: they
+          # become "Latest" and move the image's "latest" tag, although 0.x may still change at a minor release.
+          if [[ "$version" == *-* ]]; then pre=true; else pre=false; fi
           echo "prerelease=$pre" >> "$GITHUB_OUTPUT"
           ok=false
           for b in origin/main $(git branch -r --list 'origin/release/*'); do
@@ -110,8 +111,8 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ghcr.io/${{ github.repository }}
-          # The default flavour adds "latest" to every tag that looks like a release version, 0.x included;
-          # DISTRIBUTION.md promises no "latest" before 1.0, so only the explicit entry below may add it.
+          # "latest" and <major>.<minor> are added only by the explicit entries below, so a release candidate
+          # (-rc.N) never moves them.
           flavor: latest=false
           tags: |
             type=semver,pattern={{version}}
