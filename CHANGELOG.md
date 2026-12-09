@@ -10,6 +10,12 @@ the CBOM/report/eval schema versions, the database) can change in a minor releas
 
 ## [Unreleased]
 
+### Changed
+
+- Releases in the `0.x` series are no longer flagged "Pre-release" on GitHub. From the next release they become
+  "Latest", and the container image gets the `latest` and `<major>.<minor>` tags. Only release candidates
+  (`-rc.N`) are pre-releases. `0.x` can still change options and the API at a minor release.
+
 ## [0.10.0] - 2026-11-18
 
 ### Added
