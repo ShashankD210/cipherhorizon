@@ -57,7 +57,7 @@ func (p *prober) certificates(ctx context.Context, legacy map[wire.Version]*lega
 		cfg    *tls.Config
 	}
 	base := func() *tls.Config {
-		return &tls.Config{InsecureSkipVerify: true, ServerName: p.target.SNI, // verified explicitly below
+		return &tls.Config{InsecureSkipVerify: true, ServerName: p.target.SNI, //nolint:gosec // verified explicitly below
 			MinVersion: tls.VersionTLS10, NextProtos: []string{"h2", "http/1.1"}}
 	}
 	p.clientConfig = base

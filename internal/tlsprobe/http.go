@@ -68,7 +68,7 @@ const notHTTP = "the service did not answer with an HTTP response"
 // Options.HTTPChecks is set — and reads the Strict-Transport-Security header.
 // Any failure short of a genuine HTTP response returns nil and a reason.
 func (p *prober) hstsCheck(ctx context.Context) (*HSTSResult, string) {
-	cfg := &tls.Config{InsecureSkipVerify: true, ServerName: p.target.SNI, // reading a header, not trusting the identity
+	cfg := &tls.Config{InsecureSkipVerify: true, ServerName: p.target.SNI, //nolint:gosec // reading a header, not trusting the identity
 		MinVersion: tls.VersionTLS10, NextProtos: []string{"http/1.1"}}
 	conn, release, err := p.connect(ctx)
 	if err != nil {
