@@ -31,6 +31,12 @@ linters:
     rules:
       - path: _test\.go
         linters: [gosec, unparam]
+      # The TLS scanner offers old versions and weak suites and skips verification on purpose: it measures
+      # what a server accepts and checks the chain itself. G402 (all of its TLS-configuration findings,
+      # including ones a newer gosec adds) does not apply to the probe.
+      - path: internal/tlsprobe/
+        linters: [gosec]
+        text: G402
 
 formatters:
   enable:

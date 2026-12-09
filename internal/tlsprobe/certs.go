@@ -57,7 +57,7 @@ func (p *prober) certificates(ctx context.Context, legacy map[wire.Version]*lega
 		cfg    *tls.Config
 	}
 	base := func() *tls.Config {
-		return &tls.Config{InsecureSkipVerify: true, ServerName: p.target.SNI, //nolint:gosec // verified explicitly below
+		return &tls.Config{InsecureSkipVerify: true, ServerName: p.target.SNI, // verified explicitly below
 			MinVersion: tls.VersionTLS10, NextProtos: []string{"h2", "http/1.1"}}
 	}
 	p.clientConfig = base
@@ -71,8 +71,8 @@ func (p *prober) certificates(ctx context.Context, legacy map[wire.Version]*lega
 	attempts := []attempt{{"tls-default", first}}
 	if len(legacy) > 0 {
 		ec, rs := base(), base()
-		ec.MaxVersion, ec.CipherSuites = tls.VersionTLS12, ecdsaSuites //nolint:gosec // probing what a TLS 1.2 client is served
-		rs.MaxVersion, rs.CipherSuites = tls.VersionTLS12, rsaSuites   //nolint:gosec // as above
+		ec.MaxVersion, ec.CipherSuites = tls.VersionTLS12, ecdsaSuites
+		rs.MaxVersion, rs.CipherSuites = tls.VersionTLS12, rsaSuites
 		attempts = append(attempts, attempt{"tls1.2-ecdsa", ec}, attempt{"tls1.2-rsa", rs})
 	}
 	// Without server_name: what a client that sends no SNI (old clients, scanners,
